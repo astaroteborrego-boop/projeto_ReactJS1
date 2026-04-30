@@ -1,0 +1,323 @@
+/* 1. Reset e Variáveis de Cores */
+:root {
+    --primary: #7c3aed;       /* Roxo vibrante */
+    --primary-light: #ede9fe; /* Roxo clarinho para fundos */
+    --accent: #db2777;        /* Rosa para destaques */
+    --text-main: #1f2937;     /* Cinza escuro para leitura */
+    --text-muted: #6b7280;    /* Cinza para detalhes */
+    --white: #ffffff;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #fdfdfd;
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* 2. Header e Navegação */
+header {
+    background: var(--white);
+    padding: 0.8rem 5%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.circulo-logo {
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.3);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* 3. Carrinho Superior (Estilo Bolha Roxa) */
+#abrir-carrinho {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+#abrir-carrinho:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(124, 58, 237, 0.4);
+}
+
+#contador {
+    background: var(--accent);
+    color: white;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+}
+
+/* 4. Banner / Slider */
+.slider-container {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.slider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 5. Vitrine e Cards de Produtos (CORREÇÃO DA IMAGEM) */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.categoria-titulo {
+    margin: 3rem 0 1.5rem;
+    font-size: 1.8rem;
+    color: var(--text-main);
+    border-left: 6px solid var(--accent);
+    padding-left: 15px;
+}
+
+.grid-produtos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.2rem;
+    border: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+    border-color: var(--primary-light);
+}
+
+/* CONTROLE DAS IMAGENS DOS BOLOS */
+.foto-container {
+    width: 100%;
+    height: 180px; /* Altura fixa para não ficar imensa */
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    background: #f3f4f6;
+}
+
+.foto-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ajusta a foto sem distorcer */
+    transition: transform 0.5s ease;
+}
+
+.card:hover .foto-container img {
+    transform: scale(1.1);
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-main);
+}
+
+.card p {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.btn-buy {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: auto;
+    transition: all 0.2s;
+}
+
+.btn-buy:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* 6. Carrinho Lateral */
+.carrinho {
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 380px;
+    background: var(--white);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2000;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.carrinho.ativo {
+    transform: translateX(0);
+}
+
+.carrinho-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+#fechar-carrinho {
+    font-size: 2rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+.checkout-area {
+    margin-top: auto;
+    background: #f9fafb;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.checkout-area input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    outline: none;
+}
+
+.checkout-area input:focus {
+    border-color: var(--primary);
+}
+
+.totais p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+/* 7. Footer Centralizado */
+footer {
+    background: #fff;
+    padding: 50px 0;
+    border-top: 1px solid #eee;
+    margin-top: 80px;
+    text-align: center;
+}
+
+.footer-container p {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.redes-sociais {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.redes-sociais a {
+    color: var(--primary);
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.redes-sociais a:hover {
+    color: var(--accent);
+}
+
+/* 8. Responsividade */
+@media (max-width: 768px) {
+    nav { display: none; }
+    .carrinho { width: 100%; }
+    .slider-container { height: 200px; }
+    .grid-produtos { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+}
